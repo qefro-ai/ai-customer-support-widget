@@ -44,3 +44,10 @@ test('form checks block empty required fields and bad emails', () => {
     assert.equal(formFieldError({ input: 'email', required: true, value: 'a@b.co' }), null);
     assert.equal(formFieldError({ input: 'number', value: '12' }), null);
 });
+
+test('fenced examples preserve literal markdown and escape HTML', () => {
+    const fence = String.fromCharCode(96).repeat(3);
+    const code = '**Price**\n- <sample> https://example.com';
+    assert.equal(formatAssistantContent('**Before**\n' + fence + code + fence + '\n**After**'),
+        '<strong>Before</strong><br><pre><code>**Price**\n- &lt;sample&gt; https://example.com</code></pre><br><strong>After</strong>');
+});

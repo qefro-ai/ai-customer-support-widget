@@ -47,8 +47,15 @@ export function formFieldError(field: FormFieldCheck): string | null {
 
 /** Markdown to HTML. Callers must still pass the result through DOMPurify. */
 export function formatAssistantContent(content: string): string {
+    return content.split(/(```[\s\S]*?```)/g).map((part, index) =>
+        index % 2 === 1
+            ? '<pre><code>' + escapeHtml(part.slice(3, -3)) + '</code></pre>'
+            : formatProse(part),
+    ).join('').trim();
+}
+
+function formatProse(content: string): string {
     let formatted = escapeHtml(content);
-    formatted = formatted.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
     formatted = formatMarkdownTables(formatted);
     formatted = formatted.replace(/^(?:\*|-)\s+(.+)$/gm, '<li>$1</li>');
     formatted = formatted.replace(/(?:<li>.*<\/li>\n?)+/g, (match) => `<ul>${match}</ul>`);
@@ -67,8 +74,7 @@ export function formatAssistantContent(content: string): string {
             if (part.startsWith('<pre>') || part.startsWith('<div class="ai-widget-tool-card">')) return part;
             return part.replace(/\n/g, '<br>');
         })
-        .join('')
-        .trim();
+        .join('');
 }
 
 function linkifyBareUrls(html: string): string {
