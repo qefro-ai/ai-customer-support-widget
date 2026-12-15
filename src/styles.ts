@@ -34,7 +34,7 @@ function buildStyles(config: WidgetConfig): string {
       --ai-danger-bg: ${config.theme === 'dark' ? 'rgba(239, 68, 68, 0.14)' : 'rgba(239, 68, 68, 0.08)'};
       position: fixed;
       z-index: 999999;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     /* Defensive isolation: keep host-page box-sizing resets from distorting widths/heights */
@@ -198,23 +198,33 @@ function buildStyles(config: WidgetConfig): string {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 20px;
+      gap: 8px;
+      padding: 12px 10px 12px 16px;
       background: linear-gradient(135deg, var(--ai-primary), var(--ai-primary-dark));
       color: white;
       font-weight: 600;
-      font-size: 16px;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .ai-widget-header-title {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .ai-widget-header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 2px;
+      flex-shrink: 0;
     }
 
     .ai-widget-tabs {
       display: flex;
       gap: 4px;
-      padding: 8px 12px 0;
+      padding: 8px;
       background: var(--ai-bg);
       border-bottom: 1px solid var(--ai-border);
     }
@@ -227,7 +237,7 @@ function buildStyles(config: WidgetConfig): string {
       font-size: 13px;
       font-weight: 600;
       padding: 8px 10px;
-      border-radius: 8px 8px 0 0;
+      border-radius: 10px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -235,9 +245,14 @@ function buildStyles(config: WidgetConfig): string {
       gap: 6px;
     }
 
+    .ai-widget-tab:hover {
+      color: var(--ai-text);
+      background: var(--ai-bg-secondary);
+    }
+
     .ai-widget-tab.active {
       color: var(--ai-primary);
-      background: var(--ai-bg-secondary);
+      background: color-mix(in srgb, var(--ai-primary) 12%, transparent);
     }
 
     .ai-widget-inbox-badge {
@@ -448,7 +463,7 @@ function buildStyles(config: WidgetConfig): string {
     }
 
     .ai-widget-message {
-      max-width: 85%;
+      max-width: min(85%, 34rem);
       animation: ai-message-in 0.2s ease;
       position: relative;
     }
@@ -530,10 +545,11 @@ function buildStyles(config: WidgetConfig): string {
     }
 
     .ai-widget-message-content {
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: 16px;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 14.5px;
+      line-height: 1.55;
+      letter-spacing: -0.011em;
       word-wrap: break-word;
       unicode-bidi: plaintext;
       text-align: start;
@@ -773,9 +789,9 @@ function buildStyles(config: WidgetConfig): string {
 
     .ai-widget-input-container {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       gap: 8px;
-      padding: 12px 16px;
+      padding: 10px 12px;
       border-top: 1px solid var(--ai-border);
       background: var(--ai-bg);
     }
@@ -812,7 +828,7 @@ function buildStyles(config: WidgetConfig): string {
       background: transparent;
       color: var(--ai-text-secondary);
       cursor: pointer;
-      border-radius: 10px;
+      border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -842,19 +858,22 @@ function buildStyles(config: WidgetConfig): string {
     .ai-widget-input {
       flex: 1;
       border: 1px solid var(--ai-border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 14px;
+      border-radius: 22px;
+      padding: 11px 14px;
+      min-height: 44px;
+      font-size: 15px;
+      line-height: 1.45;
       resize: none;
       font-family: inherit;
-      background: var(--ai-bg);
+      background: var(--ai-bg-secondary);
       color: var(--ai-text);
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .ai-widget-input:focus {
       border-color: var(--ai-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ai-primary) 22%, transparent);
     }
 
     .ai-widget-input::placeholder {
@@ -864,7 +883,7 @@ function buildStyles(config: WidgetConfig): string {
     .ai-widget-send {
       width: 40px;
       height: 40px;
-      border-radius: 10px;
+      border-radius: 999px;
       background: var(--ai-primary);
       border: none;
       cursor: pointer;
@@ -872,7 +891,7 @@ function buildStyles(config: WidgetConfig): string {
       align-items: center;
       justify-content: center;
       color: white;
-      transition: background 0.2s;
+      transition: background 0.2s, color 0.2s;
       flex-shrink: 0;
     }
 
@@ -881,7 +900,9 @@ function buildStyles(config: WidgetConfig): string {
     }
 
     .ai-widget-send:disabled {
-      opacity: 0.55;
+      background: var(--ai-bg-secondary);
+      color: var(--ai-text-secondary);
+      opacity: 1;
       cursor: not-allowed;
     }
 
@@ -917,6 +938,34 @@ function buildStyles(config: WidgetConfig): string {
         left: calc(env(safe-area-inset-left) + 12px);
         bottom: 12px;
         bottom: calc(env(safe-area-inset-bottom) + 12px);
+      }
+
+      #ai-widget-container.open.bottom-right,
+      #ai-widget-container.open.bottom-left {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+      }
+
+      #ai-widget-container.open .ai-widget-panel {
+        width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+      }
+
+      #ai-widget-container.open .ai-widget-header {
+        padding-top: calc(env(safe-area-inset-top) + 12px);
+      }
+
+      #ai-widget-container.open .ai-widget-footer {
+        padding-bottom: calc(env(safe-area-inset-bottom) + 8px);
+      }
+
+      #ai-widget-container.open .ai-widget-lead-overlay {
+        top: calc(env(safe-area-inset-top) + 56px);
       }
 
       .ai-widget-panel {
@@ -1500,12 +1549,11 @@ function buildStyles(config: WidgetConfig): string {
 
     .ai-widget-footer {
       text-align: center;
-      padding: 6px 0 10px;
+      padding: 4px 12px 8px;
       font-size: 11px;
       color: var(--ai-text-secondary);
       background: var(--ai-bg);
-      border-top: 1px solid var(--ai-border);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
   `;
 }
