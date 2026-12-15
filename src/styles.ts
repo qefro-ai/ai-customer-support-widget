@@ -907,7 +907,7 @@ function buildStyles(config: WidgetConfig): string {
     }
 
     .ai-widget-send:disabled:hover {
-      background: var(--ai-primary);
+      background: var(--ai-bg-secondary);
     }
 
     /* Scrollbar styling */
@@ -982,7 +982,7 @@ function buildStyles(config: WidgetConfig): string {
 
     .ai-widget-lead-overlay {
       position: absolute;
-      top: 64px; /* header: 16px padding x2 + 32px action buttons */
+      top: 56px; /* header: 12px padding x2 + 32px action buttons */
       left: 0;
       right: 0;
       bottom: 0;
