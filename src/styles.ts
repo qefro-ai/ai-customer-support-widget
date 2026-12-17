@@ -395,8 +395,8 @@ function buildStyles(config: WidgetConfig): string {
       opacity: 0.8;
       transition: opacity 0.2s;
       padding: 4px;
-      min-width: 32px;
-      min-height: 32px;
+      min-width: 44px;
+      min-height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -857,12 +857,13 @@ function buildStyles(config: WidgetConfig): string {
 
     .ai-widget-input {
       flex: 1;
+      min-width: 0;
       border: 1px solid var(--ai-border);
       border-radius: 22px;
       padding: 11px 14px;
       min-height: 44px;
       font-size: 15px;
-      line-height: 1.45;
+      line-height: 1.35;
       resize: none;
       font-family: inherit;
       background: var(--ai-bg-secondary);
@@ -954,6 +955,7 @@ function buildStyles(config: WidgetConfig): string {
         max-height: 100dvh;
         border-radius: 0;
         border: none;
+        background: ${config.theme === 'dark' ? '#1e1e2e' : '#ffffff'};
       }
 
       #ai-widget-container.open .ai-widget-header {
@@ -1193,8 +1195,8 @@ function buildStyles(config: WidgetConfig): string {
       opacity: 0.85;
       transition: opacity 0.2s, transform 0.2s, background 0.2s;
       padding: 4px;
-      min-width: 32px;
-      min-height: 32px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 6px;
       display: flex;
       align-items: center;

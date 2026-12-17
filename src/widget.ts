@@ -846,7 +846,7 @@ export class Widget {
           <textarea 
             class="ai-widget-input" 
             data-testid="widget-input"
-            placeholder="Type or speak your message..." 
+            placeholder="Type a message" 
             aria-label="Message"
             rows="1"
           ></textarea>
