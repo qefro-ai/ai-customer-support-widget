@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { escapeHtml, formFieldError, formatAssistantContent, safeMediaUrl } from './format-content.ts';
+import { customerUnavailableCopy, escapeHtml, formFieldError, formatAssistantContent, safeMediaUrl } from './format-content.ts';
+
+test('server unavailable copy replaces the high-volume line', () => {
+    assert.equal(
+        customerUnavailableCopy('Document search is temporarily unavailable. Please try again.'),
+        'Document search is temporarily unavailable. Please try again.',
+    );
+    assert.match(customerUnavailableCopy('  '), /high volume/);
+    assert.match(customerUnavailableCopy(null), /high volume/);
+});
 
 test('malicious html stays escaped', () => {
     const html = formatAssistantContent('<script>alert(1)</script>\n[click](javascript:alert(1))');

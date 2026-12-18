@@ -1,3 +1,13 @@
+/** Shown only when the server did not send its own unavailable reason. */
+export const HIGH_VOLUME_REPLY =
+    'Our AI is experiencing high volume. Please leave your email, or a human agent will be with you shortly.';
+
+/** Prefer the server's unavailable reason over the generic high-volume line. */
+export function customerUnavailableCopy(serverMessage?: string | null): string {
+    const message = typeof serverMessage === 'string' ? serverMessage.trim() : '';
+    return message || HIGH_VOLUME_REPLY;
+}
+
 /** Escape text before any markdown substitution. Model output is untrusted. */
 export function escapeHtml(text: string): string {
     return text

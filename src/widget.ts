@@ -12,7 +12,7 @@ import {
 import { WhisperSTT, WhisperSTTState as STTState } from './tts/whisper-stt';
 import { TTSController } from './tts/index';
 import DOMPurify from 'dompurify';
-import { escapeHtml as escapeHtmlText, formFieldError, formatAssistantContent, safeMediaUrl } from './format-content';
+import { customerUnavailableCopy, escapeHtml as escapeHtmlText, formFieldError, formatAssistantContent, safeMediaUrl } from './format-content';
 import { injectStyles, sanitizeCssColor } from './styles';
 
 interface Message {
@@ -1470,11 +1470,12 @@ export class Widget {
                     }
                     this.finishTyping();
                     if (this.handlePolicyDenial(response.code, response.message)) break;
-                    this.setInlineStatus('Something went wrong while generating the reply. Please try again.', 'error');
+                    const unavailable = customerUnavailableCopy(response.message);
+                    this.setInlineStatus(unavailable, 'error');
                     this.addMessage({
                         id: Date.now().toString(),
                         role: 'assistant',
-                        content: 'Our AI is experiencing high volume. Please leave your email, or a human agent will be with you shortly.',
+                        content: unavailable,
                         timestamp: new Date(),
                     });
                     this.renderRetryButtonForLastMessage();
